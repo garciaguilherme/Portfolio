@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guilherme Garcia — Data, Art &amp; Technology</title>
+  <meta name="description" content="Guilherme Garcia — Data, Art &amp; Technology">
+  <link rel="preload" href="fonts/IBMPlexSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/SpaceGrotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('has-js');</script>
+  <script defer src="hero-cloud.js"></script>
+</head>
+<body>
+  <nav class="slide-nav" aria-label="Posição na página">
+    <a class="slide-dot is-current" href="#slide-1" aria-label="Slide 1: Introdução" aria-current="step"></a>
+    <a class="slide-dot" href="#slide-2" aria-label="Slide 2: Prática e Áreas de Atuação"></a>
+    <a class="slide-dot" href="#slide-3" aria-label="Slide 3: Contato"></a>
+  </nav>
+
+  <main class="scrolly">
+    <section id="slide-1" class="slide slide--dark" aria-label="Introdução">
+      <canvas id="hero-cloud" class="hero-cloud" aria-hidden="true"></canvas>
+      <div class="roaming-pixels" aria-hidden="true"></div>
+      <div class="slide-inner hero">
+        <header class="hero-header">
+          <p class="hero-subtitle" lang="en">Data, Art &amp; Technology</p>
+          <h1 class="hero-title">Guilherme Garcia</h1>
+        </header>
+        <div class="hero-body">
+          <p class="hero-lead" lang="en">Information designer, researcher, and visual artist. Nearly two decades translating scientific systems and national public statistics into meaningful visual experiences — bridging cognitive evidence, visual narrative, and creative technology.</p>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#slide-2" aria-label="Rolar para o próximo slide">
+        <span class="scroll-cue-label" lang="en">scroll</span>
+        <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <section id="slide-2" class="slide slide--light" aria-label="Prática e Áreas de Atuação" lang="en">
+      <div class="slide-inner split-right">
+        <div class="editorial-column">
+          <p class="editorial-manifesto">Data communication is not an aesthetic dogma. Dumping numbers into generic dashboards or applying minimalism on autopilot does not create understanding. High-value information design begins before the interface: framing the real problem, defining a concrete audience, and aligning with the true goal — whether learning, clarity, or decision-making. My practice explores when analytical restraint works best, and when pictograms, illustration, visual rhetoric, and interactive systems are essential to bridge statistical literacy gaps.</p>
+
+          <ol class="pillars">
+            <li class="pillar">
+              <h2 class="pillar-title"><span class="pillar-num">01.</span> Lab — Data Art &amp; Sovereign AI</h2>
+              <p class="pillar-text">Independent visual works, data art, and experimental tools at the intersection of technology, drawing, and public data. Features local AI workflows trained on my own artwork (custom LoRAs integrated with Krita), civic data prototypes, and open-source tools on GitHub.</p>
+            </li>
+            <li class="pillar">
+              <h2 class="pillar-title"><span class="pillar-num">02.</span> Research, Evidence &amp; Education</h2>
+              <p class="pillar-text">Empirical research on visual rhetoric, pictograms, and statistical literacy. [PhD Candidate] and MSc in Design (ESDI/UERJ, Brazil), member of the Letre-se research group (ENCE/IBGE), and author/illustrator of educational data books for young readers.</p>
+            </li>
+            <li class="pillar">
+              <h2 class="pillar-title"><span class="pillar-num">03.</span> Public Systems Dissected</h2>
+              <p class="pillar-text">Strategic case studies examining problem framing and information architecture behind nationwide digital platforms — including IBGE Cidades, IBGE Educa, Meu IBGE, and the Flora Catalog of Rio de Janeiro (Rio de Janeiro Botanical Garden Research Institute).</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <a class="scroll-cue scroll-cue--light" href="#slide-3" aria-label="Rolar para contatos">
+        <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <section id="slide-3" class="slide slide--dark" aria-label="Contato" lang="en">
+      <div class="slide-inner contact">
+        <header class="contact-header">
+          <p class="contact-kicker">Contact</p>
+          <a class="contact-email" href="mailto:guilherme@garciagui.com">guilherme@garciagui.com</a>
+        </header>
+
+        <p class="contact-note"><strong>Speaking, Fellowships, Residencies &amp; Publishing:</strong> Open to international conferences, workshops, editorial/art collaborations, postdoctoral research, and artistic residencies.</p>
+
+        <nav class="contact-links" aria-label="Redes e perfis acadêmicos">
+          <ul class="contact-list">
+            <li><a class="contact-link" href="#" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="contact-link" href="#" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="contact-link" href="#" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="contact-link" href="#" target="_blank" rel="noopener noreferrer"><span>Lattes</span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="contact-link" href="#" target="_blank" rel="noopener noreferrer"><span>ORCID</span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if ('IntersectionObserver' in window) {
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.slide-dot');
+      const lightSlide = document.querySelector('.slide--light');
+
+      const slideObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-active');
+              const activeId = entry.target.id;
+              dots.forEach((dot) => {
+                const isMatch = dot.getAttribute('href') === `#${activeId}`;
+                dot.classList.toggle('is-current', isMatch);
+                if (isMatch) {
+                  dot.setAttribute('aria-current', 'step');
+                } else {
+                  dot.removeAttribute('aria-current');
+                }
+              });
+            } else {
+              entry.target.classList.remove('is-active');
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      slides.forEach((slide) => slideObserver.observe(slide));
+
+      if (lightSlide) {
+        const themeObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              document.body.classList.toggle('is-light', entry.isIntersecting);
+            });
+          },
+          { threshold: 0.4 }
+        );
+        themeObserver.observe(lightSlide);
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const pixelLayer = document.querySelector('.roaming-pixels');
+      if (pixelLayer && !prefersReducedMotion) {
+        const rawCount = getComputedStyle(document.documentElement).getPropertyValue('--pixel-count');
+        const pixelCount = Math.max(0, parseInt(rawCount, 10) || 0);
+        for (let i = 0; i < pixelCount; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'roaming-pixel';
+          dot.style.animationDelay = `-${(i * 0.43).toFixed(2)}s, -${(i * 3.7).toFixed(2)}s`;
+          pixelLayer.appendChild(dot);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
