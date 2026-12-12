@@ -618,3 +618,39 @@ body::before {
     border-width: 0.5em;
   }
 }
+
+/* Pillars como acordeão no mobile (ativado via JS) */
+.pillar-text[hidden] {
+  display: none;
+}
+
+.pillar-toggle {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.35rem 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pillar-toggle::after {
+  content: "+";
+  margin-left: auto;
+  padding-left: 0.75em;
+  font-weight: 700;
+  color: var(--accent-wine);
+}
+
+.pillar-toggle[aria-expanded="true"]::after {
+  content: "\2212";
+}
+
+.pillar-toggle:focus-visible {
+  outline: 2px solid var(--accent-wine);
+  outline-offset: 3px;
+}

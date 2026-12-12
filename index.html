@@ -87,6 +87,54 @@
   </main>
 
   <script>
+    /* Pillars: accordion on mobile (closed by default); plain list on desktop or without JS */
+    (function () {
+      if (!window.matchMedia) return;
+      var mq = window.matchMedia('(max-width: 55.99rem)');
+      var pillars = document.querySelectorAll('.pillar');
+      if (!pillars.length) return;
+
+      function enable() {
+        pillars.forEach(function (p, i) {
+          var title = p.querySelector('.pillar-title');
+          var text = p.querySelector('.pillar-text');
+          if (!title || !text || title.querySelector('.pillar-toggle')) return;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pillar-toggle';
+          text.id = text.id || 'pillar-text-' + (i + 1);
+          btn.setAttribute('aria-controls', text.id);
+          btn.setAttribute('aria-expanded', 'false');
+          while (title.firstChild) btn.appendChild(title.firstChild);
+          title.appendChild(btn);
+          text.hidden = true;
+          btn.addEventListener('click', function () {
+            var open = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!open));
+            text.hidden = open;
+          });
+        });
+      }
+
+      function disable() {
+        pillars.forEach(function (p) {
+          var title = p.querySelector('.pillar-title');
+          var text = p.querySelector('.pillar-text');
+          var btn = title && title.querySelector('.pillar-toggle');
+          if (!btn) return;
+          while (btn.firstChild) title.insertBefore(btn.firstChild, btn);
+          title.removeChild(btn);
+          if (text) text.hidden = false;
+        });
+      }
+
+      function sync() { mq.matches ? enable() : disable(); }
+      sync();
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+      else if (mq.addListener) mq.addListener(sync);
+    })();
+  </script>
+  <script>
     if ('IntersectionObserver' in window) {
       const slides = document.querySelectorAll('.slide');
       const dots = document.querySelectorAll('.slide-dot');
