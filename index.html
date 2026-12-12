@@ -16,6 +16,7 @@
   <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitchAria">
     <button type="button" class="lang-btn" data-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="false">PT</button>
     <button type="button" class="lang-btn is-active" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="jp" lang="ja" aria-label="日本語" aria-pressed="false">JP</button>
   </div>
 
   <nav class="slide-nav" aria-label="Page position" data-i18n-aria="slideNavAria">
@@ -104,7 +105,7 @@
   </main>
 
   <script>
-    /* Language switcher: PT / EN today; drop-in extensible to JP (add `jp` entry to LOCALES) */
+    /* Language switcher: PT / EN / JP (extensible via LOCALES) */
     (function () {
       var STORAGE_KEY = 'portfolio-lang';
       var LOCALES = {
@@ -173,17 +174,40 @@
             contactNoteLead: 'Speaking, Fellowships, Residencies & Publishing:',
             contactNoteBody: 'Open to international conferences, workshops, editorial/art collaborations, postdoctoral research, and artistic residencies.'
           }
-        }
-        /* Future Japanese locale: uncomment / fill `jp` below and the JP button will appear automatically.
-        , jp: {
+        },
+        jp: {
           bcp47: 'ja',
           label: 'JP',
           ariaLabel: '日本語',
           title: 'Guilherme Garcia — データ・アート・テクノロジー',
           description: 'Guilherme Garcia — データ・アート・テクノロジー',
-          strings: { ... }
+          strings: {
+            langSwitchAria: '言語',
+            slideNavAria: 'ページ内の位置',
+            dot1Aria: 'スライド 1：イントロダクション',
+            dot2Aria: 'スライド 2：実践と専門領域',
+            dot3Aria: 'スライド 3：お問い合わせ',
+            slide1Aria: 'イントロダクション',
+            slide2Aria: '実践と専門領域',
+            slide3Aria: 'お問い合わせ',
+            scrollNextAria: '次のスライドへスクロール',
+            scrollContactAria: 'お問い合わせへスクロール',
+            socialNavAria: 'SNSおよび学術プロフィール',
+            heroSubtitle: 'データ・アート・テクノロジー',
+            heroLead: 'インフォメーションデザイナー、研究者、ビジュアルアーティスト。約20年にわたり、科学システムや国家の公的統計を意味ある視覚体験へと翻訳し、認知的エビデンス、視覚的ナラティブ、クリエイティブ・テクノロジーを架橋している。',
+            scrollLabel: 'scroll',
+            manifesto: 'データ・コミュニケーションは美学的な教条ではない。汎用的なダッシュボードに数値を流し込んだり、思考停止のままミニマリズムを適用したりしても、理解は生まれない。価値ある情報デザインはインターフェースの前段階から始まる——真の課題を捉え直し、具体的な受け手を定め、学び・明快さ・意思決定といった本来の目的と整合させること。私の実践では、分析的な抑制が最も機能する場面と、統計リテラシーの格差を埋めるためにピクトグラム、イラストレーション、視覚レトリック、インタラクティブ・システムが不可欠となる場面の双方を探究している。',
+            pillar1Title: 'Lab — データアートと主権的AI',
+            pillar1Text: 'テクノロジー、ドローイング、公的データが交差する領域における自主制作の視覚作品、データアート、実験的ツール。自身の作品で学習させたローカルAIワークフロー（Kritaと統合した独自LoRA）、シビックデータのプロトタイプ、GitHub上のオープンソースツールを展開している。',
+            pillar2Title: '研究・エビデンス・教育',
+            pillar2Text: '視覚レトリック、ピクトグラム、統計リテラシーに関する実証研究。ブラジル・リオデジャネイロ州立大学デザイン学部（ESDI/UERJ）［博士後期課程］およびデザイン学修士、国立統計科学学校（ENCE/IBGE）研究グループ「Letre-se」メンバー。若い読者に向けたデータ教育書籍の執筆・イラストレーションも手がける。',
+            pillar3Title: '公共システムの解剖',
+            pillar3Text: '全国規模のデジタル基盤を支える課題設定と情報アーキテクチャを検証する戦略的ケーススタディ。「IBGE Cidades」「IBGE Educa」「Meu IBGE」（ブラジル地理統計院）、およびリオデジャネイロ州植物目録（リオデジャネイロ植物園研究所）などを対象とする。',
+            contactKicker: 'お問い合わせ',
+            contactNoteLead: '講演・フェローシップ・レジデンス・出版：',
+            contactNoteBody: '国際会議やワークショップ、編集・アート領域のコラボレーション、博士研究員（ポスドク）としての共同研究、アーティスト・イン・レジデンスのご相談を受け付けています。'
+          }
         }
-        */
       };
 
       var switcher = document.querySelector('.lang-switch');

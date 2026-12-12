@@ -38,7 +38,7 @@
   };
 
   const IS_LOW_END = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const POINT_SCALE = IS_LOW_END ? 0.25 : 1;
+  const POINT_SCALE = IS_LOW_END ? 0.38 : 1;
   const FRAME_MIN_MS = IS_LOW_END ? 33 : 0;
   const TARGET_POINTS = Math.max(1000, Math.round(readNum('--cloud-points', 24000) * POINT_SCALE));
   const offCanvas = document.createElement('canvas');
@@ -343,15 +343,15 @@
         centerX = bufW * 0.74;
         centerY = bufH * 0.5;
       } else if (isMobileLandscape) {
-        baseScale = Math.min((bufW * 0.34) / 215, (bufH * 0.68) / 255);
-        centerX = bufW * 0.79;
-        centerY = bufH * 0.44;
+        baseScale = Math.min((bufW * 0.44) / 195, (bufH * 0.88) / 220);
+        centerX = bufW * 0.78;
+        centerY = bufH * 0.46;
       } else {
-        const topPad = Math.max(36, bufH * 0.05);
-        const bottomGap = Math.max(14, bufH * 0.025);
+        const topPad = Math.max(18, bufH * 0.025);
+        const bottomGap = Math.max(10, bufH * 0.015);
         const upperLimit = heroTopPx > 120 ? heroTopPx : bufH * 0.56;
-        const availH = Math.max(110, upperLimit - topPad - bottomGap);
-        baseScale = Math.min((bufW * 0.56) / 215, (bufH * 0.34) / 255, availH / 250);
+        const availH = Math.max(120, upperLimit - topPad - bottomGap);
+        baseScale = Math.min((bufW * 0.84) / 190, (bufH * 0.52) / 215, availH / 205);
         centerX = bufW * 0.5;
         centerY = topPad + availH * 0.5;
       }
