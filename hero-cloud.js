@@ -37,8 +37,9 @@
     return val || fallback;
   };
 
-  const IS_LOW_END = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  const POINT_SCALE = IS_LOW_END ? 0.38 : 1;
+  const IS_MOBILE_VIEW = window.innerWidth < 896;
+  const IS_LOW_END = IS_MOBILE_VIEW || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const POINT_SCALE = IS_MOBILE_VIEW ? 0.105 : (IS_LOW_END ? 0.35 : 1);
   const FRAME_MIN_MS = IS_LOW_END ? 33 : 0;
   const TARGET_POINTS = Math.max(1000, Math.round(readNum('--cloud-points', 24000) * POINT_SCALE));
   const offCanvas = document.createElement('canvas');
@@ -362,8 +363,9 @@
 
       const fx = cFrom.x, fy = cFrom.y, fz = cFrom.z, fr = cFrom.r, fg = cFrom.g, fb = cFrom.b, flum = cFrom.lum;
       const tx = cTo.x, ty = cTo.y, tz = cTo.z, tr = cTo.r, tg = cTo.g, tb = cTo.b, tlum = cTo.lum;
+      const pointStep = isDesktop ? 1 : Math.max(1, Math.round(TARGET_POINTS / 9500));
 
-      for (let i = 0; i < TARGET_POINTS; i++) {
+      for (let i = 0; i < TARGET_POINTS; i += pointStep) {
         let x0, y0, zVal;
         let ease = 1;
 
@@ -474,7 +476,7 @@
           zBuf[pIdx] = z2;
           pix32[pIdx] = packed;
         }
-        if (lum < 64 || lum > 206) {
+        if (isDesktop && (lum < 64 || lum > 206)) {
           const p1 = pIdx + 1, p2 = pIdx + bufW;
           if (z2 < zBuf[p1]) { zBuf[p1] = z2; pix32[p1] = packed; }
           if (z2 < zBuf[p2]) { zBuf[p2] = z2; pix32[p2] = packed; }

@@ -163,15 +163,14 @@ body::before {
 
 .has-js .lang-switch {
   position: fixed;
-  top: clamp(1.35rem, 2.8vh, 2rem);
-  right: clamp(1.5rem, 3vw, 2.25rem);
-  z-index: 46;
+  top: calc(env(safe-area-inset-top, 0px) + clamp(1.35rem, 2.8vh, 2rem));
+  right: calc(env(safe-area-inset-right, 0px) + clamp(1.5rem, 3vw, 2.25rem));
+  z-index: 60;
   display: inline-flex;
   align-items: stretch;
-  border: 1px solid rgba(247, 245, 240, 0.24);
-  background-color: rgba(11, 11, 11, 0.74);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(247, 245, 240, 0.32);
+  background-color: var(--bg-off-black);
+  transform: translateZ(0);
   transition:
     background-color 350ms var(--ease-editorial),
     border-color 350ms var(--ease-editorial);
@@ -223,8 +222,8 @@ body::before {
 }
 
 .has-js body.is-light .lang-switch {
-  background-color: rgba(247, 245, 240, 0.86);
-  border-color: rgba(148, 27, 53, 0.34);
+  background-color: var(--text-off-white);
+  border-color: rgba(148, 27, 53, 0.42);
 }
 
 .has-js body.is-light .lang-btn {
@@ -688,13 +687,16 @@ body::before {
   .has-js .contact-email,
   .has-js .contact-note,
   .has-js .contact-list li,
-  .lang-switch,
-  .lang-btn,
   .slide-dot,
   .scroll-cue {
     transition: none;
     transform: none;
     opacity: 1;
+  }
+
+  .lang-switch,
+  .lang-btn {
+    transition: none;
   }
 
   .scroll-cue-arrow {
@@ -724,8 +726,8 @@ body::before {
   }
 
   .has-js .lang-switch {
-    top: clamp(0.85rem, 2vh, 1.25rem);
-    right: clamp(1rem, 3vw, 1.5rem);
+    top: calc(env(safe-area-inset-top, 0px) + clamp(0.9rem, 2.2vh, 1.3rem));
+    right: calc(env(safe-area-inset-right, 0px) + clamp(0.95rem, 3vw, 1.5rem));
   }
 
   .slide {
