@@ -157,6 +157,98 @@ body::before {
 }
 
 /* Position indicator */
+.lang-switch {
+  display: none;
+}
+
+.has-js .lang-switch {
+  position: fixed;
+  top: clamp(1.35rem, 2.8vh, 2rem);
+  right: clamp(1.5rem, 3vw, 2.25rem);
+  z-index: 46;
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid rgba(247, 245, 240, 0.24);
+  background-color: rgba(11, 11, 11, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    background-color 350ms var(--ease-editorial),
+    border-color 350ms var(--ease-editorial);
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.3rem;
+  min-height: 1.85rem;
+  padding: 0.2rem 0.55rem;
+  background-color: transparent;
+  border: 0;
+  font-family: 'Doto', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text-off-white-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.lang-btn + .lang-btn {
+  border-left: 1px solid rgba(247, 245, 240, 0.18);
+}
+
+.lang-btn:hover {
+  color: var(--text-off-white);
+  background-color: rgba(224, 82, 109, 0.16);
+}
+
+.lang-btn.is-active {
+  background-color: var(--accent-wine);
+  color: var(--text-off-white);
+}
+
+.lang-btn:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--accent-wine-soft);
+  outline-offset: 2px;
+}
+
+.has-js body.is-light .lang-switch {
+  background-color: rgba(247, 245, 240, 0.86);
+  border-color: rgba(148, 27, 53, 0.34);
+}
+
+.has-js body.is-light .lang-btn {
+  color: var(--text-off-black-muted);
+}
+
+.has-js body.is-light .lang-btn + .lang-btn {
+  border-left-color: rgba(148, 27, 53, 0.24);
+}
+
+.has-js body.is-light .lang-btn:hover {
+  color: var(--bg-off-black);
+  background-color: rgba(148, 27, 53, 0.09);
+}
+
+.has-js body.is-light .lang-btn.is-active {
+  background-color: var(--accent-wine);
+  color: var(--text-off-white);
+}
+
+.has-js body.is-light .lang-btn:focus-visible {
+  outline-color: var(--accent-wine);
+}
+
 .slide-nav {
   position: fixed;
   right: clamp(1.5rem, 3vw, 2.25rem);
@@ -596,6 +688,8 @@ body::before {
   .has-js .contact-email,
   .has-js .contact-note,
   .has-js .contact-list li,
+  .lang-switch,
+  .lang-btn,
   .slide-dot,
   .scroll-cue {
     transition: none;
@@ -629,8 +723,26 @@ body::before {
     border-width: 0.5em;
   }
 
+  .has-js .lang-switch {
+    top: clamp(0.85rem, 2vh, 1.25rem);
+    right: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .slide {
+    padding-top: clamp(3.15rem, 6vh, 3.75rem);
+  }
+
   #slide-2 {
     padding-bottom: clamp(3rem, 6vh, 3.75rem);
+  }
+
+  .editorial-column {
+    gap: clamp(0.65rem, 1.5vh, 1.1rem);
+  }
+
+  .pillar-toggle {
+    min-height: 2.75rem;
+    padding: 0.55rem 0.4rem;
   }
 }
 
@@ -806,4 +918,23 @@ body::before {
   margin: 0.05rem 0.5rem 0.75rem 0.55rem;
   padding: 0.05rem 0.35rem 0.1rem 0.75rem;
   border-left: 2px solid var(--accent-wine);
+}
+
+/* Preparação tipográfica para futuro suporte ao idioma japonês (JP / lang="ja") */
+html[lang="ja"] body {
+  font-family: 'IBM Plex Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+}
+
+html[lang="ja"] .hero-title,
+html[lang="ja"] .pillar-title,
+html[lang="ja"] .contact-email {
+  font-family: 'Space Grotesk', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+  letter-spacing: 0;
+}
+
+html[lang="ja"] .hero-lead,
+html[lang="ja"] .editorial-manifesto,
+html[lang="ja"] .pillar-text,
+html[lang="ja"] .contact-note {
+  line-break: strict;
 }

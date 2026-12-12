@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,79 +13,84 @@
   <script defer src="hero-cloud.js"></script>
 </head>
 <body>
-  <nav class="slide-nav" aria-label="Posição na página">
-    <a class="slide-dot is-current" href="#slide-1" aria-label="Slide 1: Introdução" aria-current="step"></a>
-    <a class="slide-dot" href="#slide-2" aria-label="Slide 2: Prática e Áreas de Atuação"></a>
-    <a class="slide-dot" href="#slide-3" aria-label="Slide 3: Contato"></a>
+  <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitchAria">
+    <button type="button" class="lang-btn" data-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="false">PT</button>
+    <button type="button" class="lang-btn is-active" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+  </div>
+
+  <nav class="slide-nav" aria-label="Page position" data-i18n-aria="slideNavAria">
+    <a class="slide-dot is-current" href="#slide-1" aria-label="Slide 1: Introduction" data-i18n-aria="dot1Aria" aria-current="step"></a>
+    <a class="slide-dot" href="#slide-2" aria-label="Slide 2: Practice and Focus Areas" data-i18n-aria="dot2Aria"></a>
+    <a class="slide-dot" href="#slide-3" aria-label="Slide 3: Contact" data-i18n-aria="dot3Aria"></a>
   </nav>
 
   <main class="scrolly">
-    <section id="slide-1" class="slide slide--dark" aria-label="Introdução">
+    <section id="slide-1" class="slide slide--dark" aria-label="Introduction" data-i18n-aria="slide1Aria">
       <canvas id="hero-cloud" class="hero-cloud" aria-hidden="true"></canvas>
       <div class="roaming-pixels" aria-hidden="true"></div>
       <div class="slide-inner hero">
         <header class="hero-header">
-          <p class="hero-subtitle" lang="en">Data, Art &amp; Technology</p>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Data, Art &amp; Technology</p>
           <h1 class="hero-title">Guilherme Garcia</h1>
         </header>
         <div class="hero-body">
-          <p class="hero-lead" lang="en">Information designer, researcher, and visual artist. Nearly two decades translating scientific systems and national public statistics into meaningful visual experiences — bridging cognitive evidence, visual narrative, and creative technology.</p>
+          <p class="hero-lead" data-i18n="heroLead">Information designer, researcher, and visual artist. Nearly two decades translating scientific systems and national public statistics into meaningful visual experiences — bridging cognitive evidence, visual narrative, and creative technology.</p>
         </div>
       </div>
-      <a class="scroll-cue" href="#slide-2" aria-label="Rolar para o próximo slide">
-        <span class="scroll-cue-label" lang="en">scroll</span>
+      <a class="scroll-cue" href="#slide-2" aria-label="Scroll to next slide" data-i18n-aria="scrollNextAria">
+        <span class="scroll-cue-label" data-i18n="scrollLabel">scroll</span>
         <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
       </a>
     </section>
 
-    <section id="slide-2" class="slide slide--light" aria-label="Prática e Áreas de Atuação" lang="en">
+    <section id="slide-2" class="slide slide--light" aria-label="Practice and Focus Areas" data-i18n-aria="slide2Aria">
       <div class="slide-inner split-right">
         <div class="editorial-column">
-          <p class="editorial-manifesto">Data communication is not an aesthetic dogma. Dumping numbers into generic dashboards or applying minimalism on autopilot does not create understanding. High-value information design begins before the interface: framing the real problem, defining a concrete audience, and aligning with the true goal — whether learning, clarity, or decision-making. My practice explores when analytical restraint works best, and when pictograms, illustration, visual rhetoric, and interactive systems are essential to bridge statistical literacy gaps.</p>
+          <p class="editorial-manifesto" data-i18n="manifesto">Data communication is not an aesthetic dogma. Dumping numbers into generic dashboards or applying minimalism on autopilot does not create understanding. High-value information design begins before the interface: framing the real problem, defining a concrete audience, and aligning with the true goal — whether learning, clarity, or decision-making. My practice explores when analytical restraint works best, and when pictograms, illustration, visual rhetoric, and interactive systems are essential to bridge statistical literacy gaps.</p>
 
           <ol class="pillars">
             <li class="pillar">
-              <h2 class="pillar-title"><span class="pillar-num">01.</span> <span class="pillar-label">Lab — Data Art &amp; Sovereign AI</span></h2>
+              <h2 class="pillar-title"><span class="pillar-num">01.</span> <span class="pillar-label" data-i18n="pillar1Title">Lab — Data Art &amp; Sovereign AI</span></h2>
               <div class="pillar-panel">
                 <div class="pillar-panel-inner">
-                  <p class="pillar-text">Independent visual works, data art, and experimental tools at the intersection of technology, drawing, and public data. Features local AI workflows trained on my own artwork (custom LoRAs integrated with Krita), civic data prototypes, and open-source tools on GitHub.</p>
+                  <p class="pillar-text" data-i18n="pillar1Text">Independent visual works, data art, and experimental tools at the intersection of technology, drawing, and public data. Features local AI workflows trained on my own artwork (custom LoRAs integrated with Krita), civic data prototypes, and open-source tools on GitHub.</p>
                 </div>
               </div>
             </li>
             <li class="pillar">
-              <h2 class="pillar-title"><span class="pillar-num">02.</span> <span class="pillar-label">Research, Evidence &amp; Education</span></h2>
+              <h2 class="pillar-title"><span class="pillar-num">02.</span> <span class="pillar-label" data-i18n="pillar2Title">Research, Evidence &amp; Education</span></h2>
               <div class="pillar-panel">
                 <div class="pillar-panel-inner">
-                  <p class="pillar-text">Empirical research on visual rhetoric, pictograms, and statistical literacy. [PhD Candidate] and MSc in Design (ESDI/UERJ, Brazil), member of the Letre-se research group (ENCE/IBGE), and author/illustrator of educational data books for young readers.</p>
+                  <p class="pillar-text" data-i18n="pillar2Text">Empirical research on visual rhetoric, pictograms, and statistical literacy. [PhD Candidate] and MSc in Design (ESDI/UERJ, Brazil), member of the Letre-se research group (ENCE/IBGE), and author/illustrator of educational data books for young readers.</p>
                 </div>
               </div>
             </li>
             <li class="pillar">
-              <h2 class="pillar-title"><span class="pillar-num">03.</span> <span class="pillar-label">Public Systems Dissected</span></h2>
+              <h2 class="pillar-title"><span class="pillar-num">03.</span> <span class="pillar-label" data-i18n="pillar3Title">Public Systems Dissected</span></h2>
               <div class="pillar-panel">
                 <div class="pillar-panel-inner">
-                  <p class="pillar-text">Strategic case studies examining problem framing and information architecture behind nationwide digital platforms — including IBGE Cidades, IBGE Educa, Meu IBGE, and the Flora Catalog of Rio de Janeiro (Rio de Janeiro Botanical Garden Research Institute).</p>
+                  <p class="pillar-text" data-i18n="pillar3Text">Strategic case studies examining problem framing and information architecture behind nationwide digital platforms — including IBGE Cidades, IBGE Educa, Meu IBGE, and the Flora Catalog of Rio de Janeiro (Rio de Janeiro Botanical Garden Research Institute).</p>
                 </div>
               </div>
             </li>
           </ol>
         </div>
       </div>
-      <a class="scroll-cue scroll-cue--light" href="#slide-3" aria-label="Rolar para contatos">
+      <a class="scroll-cue scroll-cue--light" href="#slide-3" aria-label="Scroll to contact" data-i18n-aria="scrollContactAria">
         <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
       </a>
     </section>
 
-    <section id="slide-3" class="slide slide--dark" aria-label="Contato" lang="en">
+    <section id="slide-3" class="slide slide--dark" aria-label="Contact" data-i18n-aria="slide3Aria">
       <div class="slide-inner contact">
         <header class="contact-header">
-          <p class="contact-kicker">Contact</p>
+          <p class="contact-kicker" data-i18n="contactKicker">Contact</p>
           <a class="contact-email" href="mailto:guilherme@garciagui.com">guilherme@garciagui.com</a>
         </header>
 
-        <p class="contact-note"><strong>Speaking, Fellowships, Residencies &amp; Publishing:</strong> Open to international conferences, workshops, editorial/art collaborations, postdoctoral research, and artistic residencies.</p>
+        <p class="contact-note"><strong data-i18n="contactNoteLead">Speaking, Fellowships, Residencies &amp; Publishing:</strong> <span data-i18n="contactNoteBody">Open to international conferences, workshops, editorial/art collaborations, postdoctoral research, and artistic residencies.</span></p>
 
-        <nav class="contact-links" aria-label="Redes e perfis acadêmicos">
+        <nav class="contact-links" aria-label="Social and academic profiles" data-i18n-aria="socialNavAria">
           <ul class="contact-list">
             <li><a class="contact-link" href="#" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a></li>
             <li><a class="contact-link" href="#" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
@@ -98,6 +103,182 @@
     </section>
   </main>
 
+  <script>
+    /* Language switcher: PT / EN today; drop-in extensible to JP (add `jp` entry to LOCALES) */
+    (function () {
+      var STORAGE_KEY = 'portfolio-lang';
+      var LOCALES = {
+        pt: {
+          bcp47: 'pt-BR',
+          label: 'PT',
+          ariaLabel: 'Português',
+          title: 'Guilherme Garcia — Dados, Arte e Tecnologia',
+          description: 'Guilherme Garcia — Dados, Arte e Tecnologia',
+          strings: {
+            langSwitchAria: 'Idioma',
+            slideNavAria: 'Posição na página',
+            dot1Aria: 'Slide 1: Introdução',
+            dot2Aria: 'Slide 2: Prática e Áreas de Atuação',
+            dot3Aria: 'Slide 3: Contato',
+            slide1Aria: 'Introdução',
+            slide2Aria: 'Prática e Áreas de Atuação',
+            slide3Aria: 'Contato',
+            scrollNextAria: 'Rolar para o próximo slide',
+            scrollContactAria: 'Rolar para contatos',
+            socialNavAria: 'Redes e perfis acadêmicos',
+            heroSubtitle: 'Dados, Arte e Tecnologia',
+            heroLead: 'Designer da informação, pesquisador e artista visual. Quase duas décadas traduzindo sistemas científicos e estatísticas públicas nacionais em experiências visuais significativas — unindo evidência cognitiva, narrativa visual e tecnologia criativa.',
+            scrollLabel: 'rolar',
+            manifesto: 'Comunicação de dados não é um dogma estético. Despejar números em painéis genéricos ou aplicar minimalismo no piloto automático não gera compreensão. O design da informação de alto valor começa antes da interface: enquadrar o problema real, definir um público concreto e alinhar-se ao objetivo verdadeiro — seja aprendizado, clareza ou tomada de decisão. Minha prática investiga quando a contenção analítica funciona melhor e quando pictogramas, ilustração, retórica visual e sistemas interativos são essenciais para reduzir lacunas de letramento estatístico.',
+            pillar1Title: 'Lab — Arte de Dados e IA Soberana',
+            pillar1Text: 'Obras visuais autorais, arte de dados e ferramentas experimentais na interseção entre tecnologia, desenho e dados públicos. Reúne fluxos locais de IA treinados em minha própria produção artística (LoRAs próprios integrados ao Krita), protótipos de dados cívicos e ferramentas de código aberto no GitHub.',
+            pillar2Title: 'Pesquisa, Evidência e Educação',
+            pillar2Text: 'Pesquisa empírica sobre retórica visual, pictogramas e letramento estatístico. [Doutorando] e Mestre em Design (ESDI/UERJ), integrante do grupo de pesquisa Letre-se (ENCE/IBGE) e autor/ilustrador de livros educativos sobre dados para jovens leitores.',
+            pillar3Title: 'Sistemas Públicos Dissecados',
+            pillar3Text: 'Estudos de caso estratégicos sobre enquadramento de problema e arquitetura da informação por trás de plataformas digitais de escala nacional — incluindo IBGE Cidades, IBGE Educa, Meu IBGE e o Catálogo da Flora do Estado do Rio de Janeiro (Instituto de Pesquisas Jardim Botânico do Rio de Janeiro).',
+            contactKicker: 'Contato',
+            contactNoteLead: 'Palestras, Bolsas, Residências e Publicações:',
+            contactNoteBody: 'Aberto a conferências internacionais, workshops, colaborações editoriais e artísticas, pesquisa de pós-doutorado e residências artísticas.'
+          }
+        },
+        en: {
+          bcp47: 'en',
+          label: 'EN',
+          ariaLabel: 'English',
+          title: 'Guilherme Garcia — Data, Art & Technology',
+          description: 'Guilherme Garcia — Data, Art & Technology',
+          strings: {
+            langSwitchAria: 'Language',
+            slideNavAria: 'Page position',
+            dot1Aria: 'Slide 1: Introduction',
+            dot2Aria: 'Slide 2: Practice and Focus Areas',
+            dot3Aria: 'Slide 3: Contact',
+            slide1Aria: 'Introduction',
+            slide2Aria: 'Practice and Focus Areas',
+            slide3Aria: 'Contact',
+            scrollNextAria: 'Scroll to next slide',
+            scrollContactAria: 'Scroll to contact',
+            socialNavAria: 'Social and academic profiles',
+            heroSubtitle: 'Data, Art & Technology',
+            heroLead: 'Information designer, researcher, and visual artist. Nearly two decades translating scientific systems and national public statistics into meaningful visual experiences — bridging cognitive evidence, visual narrative, and creative technology.',
+            scrollLabel: 'scroll',
+            manifesto: 'Data communication is not an aesthetic dogma. Dumping numbers into generic dashboards or applying minimalism on autopilot does not create understanding. High-value information design begins before the interface: framing the real problem, defining a concrete audience, and aligning with the true goal — whether learning, clarity, or decision-making. My practice explores when analytical restraint works best, and when pictograms, illustration, visual rhetoric, and interactive systems are essential to bridge statistical literacy gaps.',
+            pillar1Title: 'Lab — Data Art & Sovereign AI',
+            pillar1Text: 'Independent visual works, data art, and experimental tools at the intersection of technology, drawing, and public data. Features local AI workflows trained on my own artwork (custom LoRAs integrated with Krita), civic data prototypes, and open-source tools on GitHub.',
+            pillar2Title: 'Research, Evidence & Education',
+            pillar2Text: 'Empirical research on visual rhetoric, pictograms, and statistical literacy. [PhD Candidate] and MSc in Design (ESDI/UERJ, Brazil), member of the Letre-se research group (ENCE/IBGE), and author/illustrator of educational data books for young readers.',
+            pillar3Title: 'Public Systems Dissected',
+            pillar3Text: 'Strategic case studies examining problem framing and information architecture behind nationwide digital platforms — including IBGE Cidades, IBGE Educa, Meu IBGE, and the Flora Catalog of Rio de Janeiro (Rio de Janeiro Botanical Garden Research Institute).',
+            contactKicker: 'Contact',
+            contactNoteLead: 'Speaking, Fellowships, Residencies & Publishing:',
+            contactNoteBody: 'Open to international conferences, workshops, editorial/art collaborations, postdoctoral research, and artistic residencies.'
+          }
+        }
+        /* Future Japanese locale: uncomment / fill `jp` below and the JP button will appear automatically.
+        , jp: {
+          bcp47: 'ja',
+          label: 'JP',
+          ariaLabel: '日本語',
+          title: 'Guilherme Garcia — データ・アート・テクノロジー',
+          description: 'Guilherme Garcia — データ・アート・テクノロジー',
+          strings: { ... }
+        }
+        */
+      };
+
+      var switcher = document.querySelector('.lang-switch');
+      if (!switcher) return;
+
+      /* Auto-render buttons for any additional locales added to LOCALES (e.g. `jp`) */
+      Object.keys(LOCALES).forEach(function (code) {
+        if (switcher.querySelector('[data-lang="' + code + '"]')) return;
+        var cfg = LOCALES[code];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lang-btn';
+        btn.setAttribute('data-lang', code);
+        btn.setAttribute('lang', cfg.bcp47);
+        btn.setAttribute('aria-label', cfg.ariaLabel);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = cfg.label;
+        switcher.appendChild(btn);
+      });
+
+      var buttons = switcher.querySelectorAll('.lang-btn');
+      var textNodes = document.querySelectorAll('[data-i18n]');
+      var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+      var metaDesc = document.querySelector('meta[name="description"]');
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        var clean = String(raw).toLowerCase().trim();
+        if (LOCALES[clean]) return clean;
+        if (clean.indexOf('pt') === 0 && LOCALES.pt) return 'pt';
+        if ((clean.indexOf('ja') === 0 || clean === 'jp') && LOCALES.jp) return 'jp';
+        if (clean.indexOf('en') === 0 && LOCALES.en) return 'en';
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          if (window.URLSearchParams) {
+            var fromUrl = normalizeLang(new URLSearchParams(window.location.search).get('lang'));
+            if (fromUrl) return fromUrl;
+          }
+        } catch (e) {}
+        try {
+          var saved = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+          if (saved) return saved;
+        } catch (e) {}
+        var browserLang = normalizeLang(navigator.language || navigator.userLanguage);
+        return browserLang || 'en';
+      }
+
+      function applyLang(code, persist) {
+        var locale = LOCALES[code];
+        if (!locale) return;
+
+        document.documentElement.lang = locale.bcp47;
+        document.title = locale.title;
+        if (metaDesc) metaDesc.setAttribute('content', locale.description);
+
+        textNodes.forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (key && Object.prototype.hasOwnProperty.call(locale.strings, key)) {
+            el.textContent = locale.strings[key];
+          }
+        });
+
+        ariaNodes.forEach(function (el) {
+          var key = el.getAttribute('data-i18n-aria');
+          if (key && Object.prototype.hasOwnProperty.call(locale.strings, key)) {
+            el.setAttribute('aria-label', locale.strings[key]);
+          }
+        });
+
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-lang') === code;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, code);
+          } catch (e) {}
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-lang');
+          if (target) applyLang(target, true);
+        });
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
   <script>
     /* Pillars: exclusive accordion on mobile (closed by default); plain list on desktop or without JS */
     (function () {

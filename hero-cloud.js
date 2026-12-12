@@ -347,7 +347,7 @@
         centerX = bufW * 0.79;
         centerY = bufH * 0.44;
       } else {
-        const topPad = Math.max(16, bufH * 0.03);
+        const topPad = Math.max(36, bufH * 0.05);
         const bottomGap = Math.max(14, bufH * 0.025);
         const upperLimit = heroTopPx > 120 ? heroTopPx : bufH * 0.56;
         const availH = Math.max(110, upperLimit - topPad - bottomGap);
