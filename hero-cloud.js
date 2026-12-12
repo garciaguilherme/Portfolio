@@ -28,19 +28,18 @@
   };
 
   const rootStyle = () => getComputedStyle(document.documentElement);
-  const readNum = (name, fallback) => {
-    const val = parseFloat(rootStyle().getPropertyValue(name));
+  const readNum = (name, fallback, styleObj) => {
+    const val = parseFloat((styleObj || rootStyle()).getPropertyValue(name));
     return Number.isFinite(val) ? val : fallback;
   };
-  const readStr = (name, fallback) => {
-    const val = rootStyle().getPropertyValue(name).trim().replace(/^["']|["']$/g, '');
+  const readStr = (name, fallback, styleObj) => {
+    const val = (styleObj || rootStyle()).getPropertyValue(name).trim().replace(/^["']|["']$/g, '');
     return val || fallback;
   };
 
   const IS_MOBILE_VIEW = window.innerWidth < 896;
-  const IS_LOW_END = IS_MOBILE_VIEW || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const IS_LOW_END = !IS_MOBILE_VIEW && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);
   const POINT_SCALE = IS_MOBILE_VIEW ? 0.105 : (IS_LOW_END ? 0.35 : 1);
-  const FRAME_MIN_MS = IS_LOW_END ? 33 : 0;
   const TARGET_POINTS = Math.max(1000, Math.round(readNum('--cloud-points', 24000) * POINT_SCALE));
   const offCanvas = document.createElement('canvas');
   const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
@@ -266,8 +265,7 @@
   }
 
   function renderFrame(now) {
-    if (FRAME_MIN_MS && now - lastFrameTs < FRAME_MIN_MS) { requestAnimationFrame(renderFrame); return; }
-    const dt = Math.min(50, now - lastFrameTs);
+    const dt = Math.min(50, Math.max(0, now - lastFrameTs));
     lastFrameTs = now;
 
     if (!pix32 || bufW <= 1) {
@@ -287,25 +285,27 @@
     const cTo = clouds[toKey];
 
     if (cFrom && cTo) {
-      const holdMs = Math.max(500, readNum('--cloud-hold-ms', 4800));
-      const morphMs = Math.max(300, readNum('--cloud-morph-ms', 1850));
-      const autoMorph = readNum('--cloud-auto-morph', 1) > 0;
-      const baseDepth = readNum('--cloud-depth', 1050);
-      const useMouseDepth = readNum('--cloud-mouse-depth', 1) > 0;
-      const depthMin = readNum('--cloud-depth-min', 100);
-      const depthMax = readNum('--cloud-depth-max', 10000);
+      const styles = rootStyle();
+      const holdMs = Math.max(500, readNum('--cloud-hold-ms', 4800, styles));
+      const morphMs = Math.max(300, readNum('--cloud-morph-ms', 1850, styles));
+      const autoMorph = readNum('--cloud-auto-morph', 1, styles) > 0;
+      const baseDepth = readNum('--cloud-depth', 1050, styles);
+      const useMouseDepth = readNum('--cloud-mouse-depth', 1, styles) > 0;
+      const depthMin = readNum('--cloud-depth-min', 100, styles);
+      const depthMax = readNum('--cloud-depth-max', 10000, styles);
+      const lerpAlpha = 1 - Math.pow(1 - 0.12, dt / 16.667);
       if (useMouseDepth && mouseNormX !== null && !prefersReducedMotion) {
         const targetDepth = depthMin + mouseNormX * (depthMax - depthMin);
-        currentMouseDepth += (targetDepth - currentMouseDepth) * 0.12;
+        currentMouseDepth += (targetDepth - currentMouseDepth) * lerpAlpha;
       } else {
-        currentMouseDepth += (baseDepth - currentMouseDepth) * 0.12;
+        currentMouseDepth += (baseDepth - currentMouseDepth) * lerpAlpha;
       }
       const depthScale = useMouseDepth && mouseNormX !== null ? currentMouseDepth : baseDepth;
-      const swirlAmp = readNum('--cloud-swirl', 72);
-      const zSign = readNum('--cloud-invert-z', 1) > 0 ? 1 : -1;
-      const defaultPalKey = readStr('--cloud-palette', 'original');
-      const fromPalKey = readStr(`--cloud-palette-${fromKey}`, defaultPalKey);
-      const toPalKey = readStr(`--cloud-palette-${toKey}`, defaultPalKey);
+      const swirlAmp = readNum('--cloud-swirl', 72, styles);
+      const zSign = readNum('--cloud-invert-z', 1, styles) > 0 ? 1 : -1;
+      const defaultPalKey = readStr('--cloud-palette', 'original', styles);
+      const fromPalKey = readStr(`--cloud-palette-${fromKey}`, defaultPalKey, styles);
+      const toPalKey = readStr(`--cloud-palette-${toKey}`, defaultPalKey, styles);
       const fromMonoRgb = fromPalKey === 'mono' ? getArtMonoRgb(fromKey) : null;
       const toMonoRgb = toPalKey === 'mono' ? getArtMonoRgb(toKey) : null;
       const fromPal = palettes[fromPalKey] || null;
@@ -327,7 +327,7 @@
           }
         }
 
-        time += 0.015;
+        time += dt * 0.0022;
         rotY = -0.6 + time * 0.12;
         rotX = 0.06 + Math.cos(time * 0.25) * 0.03;
       }
