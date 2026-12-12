@@ -2,6 +2,7 @@
   const canvas = document.getElementById('hero-cloud');
   const slide1 = document.getElementById('slide-1');
   if (!canvas || !slide1) return;
+  const heroEl = slide1.querySelector('.hero');
 
   const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return;
@@ -73,6 +74,7 @@
   }
 
   let bufW = 1, bufH = 1;
+  let heroTopPx = 0;
   let imgData = null, pix32 = null, zBuf = null;
   let rotY = -0.6, rotX = 0.06;
   let time = 0;
@@ -225,10 +227,21 @@
     }
   }
 
+  function updateHeroMetrics(canvasRect) {
+    if (!heroEl) return;
+    const cRect = canvasRect || canvas.getBoundingClientRect();
+    const hRect = heroEl.getBoundingClientRect();
+    heroTopPx = Math.max(0, hRect.top - cRect.top);
+  }
+
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
-    bufW = Math.max(1, Math.floor(rect.width));
-    bufH = Math.max(1, Math.floor(rect.height));
+    const nextW = Math.max(1, Math.floor(rect.width));
+    const nextH = Math.max(1, Math.floor(rect.height));
+    updateHeroMetrics(rect);
+    if (nextW === bufW && nextH === bufH && imgData) return;
+    bufW = nextW;
+    bufH = nextH;
     canvas.width = bufW;
     canvas.height = bufH;
     imgData = ctx.createImageData(bufW, bufH);
@@ -321,12 +334,31 @@
       const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
       const fov = 460;
-      const isDesktop = bufW >= 768;
-      const baseScale = isDesktop
-        ? Math.min((bufW * 0.64) / 215, (bufH * 1.12) / 275)
-        : Math.min((bufW * 0.96) / 215, (bufH * 0.82) / 275);
-      const centerX = isDesktop ? bufW * 0.74 : bufW * 0.56;
-      const centerY = isDesktop ? bufH * 0.5 : bufH * 0.56;
+      const isDesktop = bufW >= 896;
+      const isMobileLandscape = !isDesktop && bufH < 544 && bufW > bufH;
+      let baseScale, centerX, centerY;
+
+      if (isDesktop) {
+        baseScale = Math.min((bufW * 0.64) / 215, (bufH * 1.12) / 275);
+        centerX = bufW * 0.74;
+        centerY = bufH * 0.5;
+      } else if (isMobileLandscape) {
+        baseScale = Math.min((bufW * 0.34) / 215, (bufH * 0.68) / 255);
+        centerX = bufW * 0.79;
+        centerY = bufH * 0.44;
+      } else {
+        const topPad = Math.max(16, bufH * 0.03);
+        const bottomGap = Math.max(14, bufH * 0.025);
+        const upperLimit = heroTopPx > 120 ? heroTopPx : bufH * 0.56;
+        const availH = Math.max(110, upperLimit - topPad - bottomGap);
+        baseScale = Math.min((bufW * 0.56) / 215, (bufH * 0.34) / 255, availH / 250);
+        centerX = bufW * 0.5;
+        centerY = topPad + availH * 0.5;
+      }
+
+      const scaleRatio = Math.min(1, baseScale / 3.2);
+      const effectiveDepth = depthScale * scaleRatio;
+      const effectiveSwirl = swirlAmp * scaleRatio;
 
       const fx = cFrom.x, fy = cFrom.y, fz = cFrom.z, fr = cFrom.r, fg = cFrom.g, fb = cFrom.b, flum = cFrom.lum;
       const tx = cTo.x, ty = cTo.y, tz = cTo.z, tr = cTo.r, tg = cTo.g, tb = cTo.b, tlum = cTo.lum;
@@ -344,16 +376,16 @@
           if (lt < 0) lt = 0;
           else if (lt > 1) lt = 1;
           ease = lt < 0.5 ? 4 * lt * lt * lt : 1 - Math.pow(-2 * lt + 2, 3) / 2;
-          const arc = Math.sin(lt * Math.PI) * swirlAmp;
+          const arc = Math.sin(lt * Math.PI) * effectiveSwirl;
 
           x0 = (fx[i] + (tx[i] - fx[i]) * ease) * baseScale + pSwirlX[i] * arc;
           y0 = (fy[i] + (ty[i] - fy[i]) * ease) * baseScale + pSwirlY[i] * arc * 0.7;
           zVal = fz[i] + (tz[i] - fz[i]) * ease;
-          zVal += (pSwirlZ[i] * arc) / Math.max(30, depthScale + 35);
+          zVal += (pSwirlZ[i] * arc) / Math.max(30, effectiveDepth + 35);
         }
 
-        const wave = prefersReducedMotion ? 0 : Math.sin(time * 1.3 + pPhase[i]) * 1.3;
-        const z0 = -zVal * depthScale * zSign + wave;
+        const wave = prefersReducedMotion ? 0 : Math.sin(time * 1.3 + pPhase[i]) * (1.3 * scaleRatio);
+        const z0 = -zVal * effectiveDepth * zSign + wave;
         const x1 = x0 * cosY - z0 * sinY;
         const z1 = x0 * sinY + z0 * cosY;
         const y2 = y0 * cosX - z1 * sinX;
@@ -366,7 +398,7 @@
         const sy = (centerY + y2 * persp) | 0;
         if (sx < 1 || sx >= bufW - 1 || sy < 1 || sy >= bufH - 1) continue;
 
-        const depthShade = Math.max(0.58, Math.min(1.16, 1.0 - z2 / 360));
+        const depthShade = Math.max(0.58, Math.min(1.16, 1.0 - z2 / (360 * scaleRatio)));
         const lum = isMorphing ? flum[i] + (tlum[i] - flum[i]) * ease : tlum[i];
 
         let r1, g1, b1;
@@ -464,7 +496,18 @@
     });
   }
 
-  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    if (prefersReducedMotion) renderFrame(performance.now());
+  });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => {
+      resizeCanvas();
+      if (prefersReducedMotion) renderFrame(performance.now());
+    });
+    ro.observe(slide1);
+    if (heroEl) ro.observe(heroEl);
+  }
   resizeCanvas();
 
   ORDER.forEach((key) => {

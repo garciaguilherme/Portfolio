@@ -621,7 +621,7 @@ body::before {
   }
 }
 
-/* Moldura mais fina e respiro inferior para o indicador de rolagem em telas pequenas */
+/* Moldura mais fina e adaptação mobile dos slides 1 e 2 */
 @media (max-width: 55.99rem) {
   .has-js body::after,
   .slide--dark,
@@ -631,6 +631,24 @@ body::before {
 
   #slide-2 {
     padding-bottom: clamp(3rem, 6vh, 3.75rem);
+  }
+}
+
+@media (max-width: 55.99rem) and (orientation: portrait),
+       (max-width: 55.99rem) and (min-height: 34rem) {
+  #slide-1 {
+    align-items: end;
+    padding-bottom: clamp(3.5rem, 8vh, 5.25rem);
+  }
+}
+
+@media (max-width: 55.99rem) and (max-height: 33.99rem) and (orientation: landscape) {
+  #slide-1 .hero {
+    max-width: 56%;
+  }
+
+  #slide-1 .hero-title {
+    font-size: clamp(1.45rem, 4.4vw, 2.25rem);
   }
 }
 
