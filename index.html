@@ -45,16 +45,28 @@
 
           <ol class="pillars">
             <li class="pillar">
-              <h2 class="pillar-title"><span class="pillar-num">01.</span> Lab — Data Art &amp; Sovereign AI</h2>
-              <p class="pillar-text">Independent visual works, data art, and experimental tools at the intersection of technology, drawing, and public data. Features local AI workflows trained on my own artwork (custom LoRAs integrated with Krita), civic data prototypes, and open-source tools on GitHub.</p>
+              <h2 class="pillar-title"><span class="pillar-num">01.</span> <span class="pillar-label">Lab — Data Art &amp; Sovereign AI</span></h2>
+              <div class="pillar-panel">
+                <div class="pillar-panel-inner">
+                  <p class="pillar-text">Independent visual works, data art, and experimental tools at the intersection of technology, drawing, and public data. Features local AI workflows trained on my own artwork (custom LoRAs integrated with Krita), civic data prototypes, and open-source tools on GitHub.</p>
+                </div>
+              </div>
             </li>
             <li class="pillar">
-              <h2 class="pillar-title"><span class="pillar-num">02.</span> Research, Evidence &amp; Education</h2>
-              <p class="pillar-text">Empirical research on visual rhetoric, pictograms, and statistical literacy. [PhD Candidate] and MSc in Design (ESDI/UERJ, Brazil), member of the Letre-se research group (ENCE/IBGE), and author/illustrator of educational data books for young readers.</p>
+              <h2 class="pillar-title"><span class="pillar-num">02.</span> <span class="pillar-label">Research, Evidence &amp; Education</span></h2>
+              <div class="pillar-panel">
+                <div class="pillar-panel-inner">
+                  <p class="pillar-text">Empirical research on visual rhetoric, pictograms, and statistical literacy. [PhD Candidate] and MSc in Design (ESDI/UERJ, Brazil), member of the Letre-se research group (ENCE/IBGE), and author/illustrator of educational data books for young readers.</p>
+                </div>
+              </div>
             </li>
             <li class="pillar">
-              <h2 class="pillar-title"><span class="pillar-num">03.</span> Public Systems Dissected</h2>
-              <p class="pillar-text">Strategic case studies examining problem framing and information architecture behind nationwide digital platforms — including IBGE Cidades, IBGE Educa, Meu IBGE, and the Flora Catalog of Rio de Janeiro (Rio de Janeiro Botanical Garden Research Institute).</p>
+              <h2 class="pillar-title"><span class="pillar-num">03.</span> <span class="pillar-label">Public Systems Dissected</span></h2>
+              <div class="pillar-panel">
+                <div class="pillar-panel-inner">
+                  <p class="pillar-text">Strategic case studies examining problem framing and information architecture behind nationwide digital platforms — including IBGE Cidades, IBGE Educa, Meu IBGE, and the Flora Catalog of Rio de Janeiro (Rio de Janeiro Botanical Garden Research Institute).</p>
+                </div>
+              </div>
             </li>
           </ol>
         </div>
@@ -87,44 +99,103 @@
   </main>
 
   <script>
-    /* Pillars: accordion on mobile (closed by default); plain list on desktop or without JS */
+    /* Pillars: exclusive accordion on mobile (closed by default); plain list on desktop or without JS */
     (function () {
       if (!window.matchMedia) return;
       var mq = window.matchMedia('(max-width: 55.99rem)');
-      var pillars = document.querySelectorAll('.pillar');
+      var list = document.querySelector('.pillars');
+      var pillars = list ? list.querySelectorAll('.pillar') : [];
       if (!pillars.length) return;
 
+      function setOpen(pillar, open) {
+        var btn = pillar.querySelector('.pillar-toggle');
+        var panel = pillar.querySelector('.pillar-panel');
+        pillar.classList.toggle('is-open', open);
+        if (btn) btn.setAttribute('aria-expanded', String(open));
+        if (panel && 'inert' in panel) panel.inert = !open;
+      }
+
+      function closeAllExcept(activePillar) {
+        pillars.forEach(function (other) {
+          if (other !== activePillar) setOpen(other, false);
+        });
+      }
+
       function enable() {
+        list.classList.add('is-accordion');
+        var buttons = [];
+
         pillars.forEach(function (p, i) {
           var title = p.querySelector('.pillar-title');
-          var text = p.querySelector('.pillar-text');
-          if (!title || !text || title.querySelector('.pillar-toggle')) return;
+          var panel = p.querySelector('.pillar-panel');
+          if (!title || !panel || title.querySelector('.pillar-toggle')) return;
+
+          var btnId = 'pillar-btn-' + (i + 1);
+          var panelId = panel.id || 'pillar-panel-' + (i + 1);
+
           var btn = document.createElement('button');
           btn.type = 'button';
+          btn.id = btnId;
           btn.className = 'pillar-toggle';
-          text.id = text.id || 'pillar-text-' + (i + 1);
-          btn.setAttribute('aria-controls', text.id);
+          btn.setAttribute('aria-controls', panelId);
           btn.setAttribute('aria-expanded', 'false');
+
           while (title.firstChild) btn.appendChild(title.firstChild);
+
+          var icon = document.createElement('span');
+          icon.className = 'pillar-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          btn.appendChild(icon);
+
           title.appendChild(btn);
-          text.hidden = true;
+
+          panel.id = panelId;
+          panel.setAttribute('role', 'region');
+          panel.setAttribute('aria-labelledby', btnId);
+          setOpen(p, false);
+
           btn.addEventListener('click', function () {
-            var open = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!open));
-            text.hidden = open;
+            var willOpen = !p.classList.contains('is-open');
+            closeAllExcept(willOpen ? p : null);
+            setOpen(p, willOpen);
           });
+
+          btn.addEventListener('keydown', function (e) {
+            var idx = buttons.indexOf(btn);
+            if (idx === -1) return;
+            var nextIdx = -1;
+            if (e.key === 'ArrowDown') nextIdx = (idx + 1) % buttons.length;
+            else if (e.key === 'ArrowUp') nextIdx = (idx - 1 + buttons.length) % buttons.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = buttons.length - 1;
+            if (nextIdx !== -1) {
+              e.preventDefault();
+              buttons[nextIdx].focus();
+            }
+          });
+
+          buttons.push(btn);
         });
       }
 
       function disable() {
+        list.classList.remove('is-accordion');
         pillars.forEach(function (p) {
+          p.classList.remove('is-open');
           var title = p.querySelector('.pillar-title');
-          var text = p.querySelector('.pillar-text');
+          var panel = p.querySelector('.pillar-panel');
           var btn = title && title.querySelector('.pillar-toggle');
-          if (!btn) return;
-          while (btn.firstChild) title.insertBefore(btn.firstChild, btn);
-          title.removeChild(btn);
-          if (text) text.hidden = false;
+          if (btn) {
+            var icon = btn.querySelector('.pillar-icon');
+            if (icon) btn.removeChild(icon);
+            while (btn.firstChild) title.insertBefore(btn.firstChild, btn);
+            title.removeChild(btn);
+          }
+          if (panel) {
+            panel.removeAttribute('role');
+            panel.removeAttribute('aria-labelledby');
+            if ('inert' in panel) panel.inert = false;
+          }
         });
       }
 
@@ -160,7 +231,7 @@
             }
           });
         },
-        { threshold: 0.35 }
+        { rootMargin: '-35% 0px -35% 0px', threshold: 0 }
       );
 
       slides.forEach((slide) => slideObserver.observe(slide));
@@ -172,7 +243,7 @@
               document.body.classList.toggle('is-light', entry.isIntersecting);
             });
           },
-          { threshold: 0.4 }
+          { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
         );
         themeObserver.observe(lightSlide);
       }
