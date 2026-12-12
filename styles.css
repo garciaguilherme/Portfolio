@@ -609,3 +609,12 @@ body::before {
     display: none;
   }
 }
+
+/* Moldura mais fina em telas pequenas */
+@media (max-width: 55.99rem) {
+  .has-js body::after,
+  .slide--dark,
+  .slide--light {
+    border-width: 0.5em;
+  }
+}
